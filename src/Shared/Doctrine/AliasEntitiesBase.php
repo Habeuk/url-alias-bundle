@@ -9,7 +9,7 @@ use Habeuk\HbkSymfony\Contract\ {
 };
 use Habeuk\HbkSymfony\Shared\Doctrine\AbstractBaseEntity;
 use Habeuk\UrlAliasBundle\Event\UrlAliasUpdatedEvent;
-use Habeuk\UrlAliasBundle\Contract\RecordsEventsInterface;
+use Habeuk\HbkSymfony\Contract\RecordsEventsInterface;
 
 /**
  * Classe de base des entites portant un alias d'URL.
@@ -25,14 +25,14 @@ use Habeuk\UrlAliasBundle\Contract\RecordsEventsInterface;
  */
 #[ORM\MappedSuperclass]
 abstract class AliasEntitiesBase extends AbstractBaseEntity implements RecordsEventsInterface, TimestampableInterface, AliasableEntityInterface {
-
+  
   /**
    * Cette valeur doit etre synchronisee avec le gestionnaire d'alias.
    * Le but est d'avoir un systeme qui necessite le moins de requetes en bd.
    */
   #[ORM\Column(type: 'string', length: 255, nullable: true)]
   private ?string $urlAlias = null;
-
+  
   /**
    * Permet de determiner si l'url est geree par l'entite ou par le gestionnaire
    * d'url.
@@ -41,11 +41,11 @@ abstract class AliasEntitiesBase extends AbstractBaseEntity implements RecordsEv
     'default' => true
   ])]
   private bool $autoGenerateAlias = true;
-
+  
   public function getUrlAlias(): ?string {
     return $this->urlAlias;
   }
-
+  
   /**
    * On a un risque de boucle a ce niveau.
    * Utiliser $dispatch pour ne pas emettre d'evenement.
@@ -62,11 +62,11 @@ abstract class AliasEntitiesBase extends AbstractBaseEntity implements RecordsEv
     }
     return $this;
   }
-
+  
   public function isAutoGenerateAlias(): bool {
     return $this->autoGenerateAlias;
   }
-
+  
   public function setAutoGenerateAlias(bool $generate): static {
     $this->autoGenerateAlias = $generate;
     return $this;
